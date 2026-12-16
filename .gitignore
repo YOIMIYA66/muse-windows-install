@@ -1,0 +1,14 @@
+# Downloaded Microsoft Store packages: large, signed, and the links expire.
+# Never commit them - each user downloads their own from the Microsoft CDN.
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.BlockMap
+
+
+
+
+
+
+
