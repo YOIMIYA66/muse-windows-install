@@ -65,7 +65,7 @@ https://displaycatalog.mp.microsoft.com/v7.0/products/9PPFK9B2FP5M?market=US&lan
 
 ```powershell
 Add-AppxPackage -Path .\Microsoft.WindowsAppRuntime.2_2.7.2.0_x64__8wekyb3d8bbwe.msix
-Add-AppxPackage -Path .\Facebook.Muse_6.25.0.0_neutral_~_8xx8rvfyw5nnt.msixbundle
+Add-AppxPackage -Path .\Facebook.Muse_6.31.0.0_neutral_~_8xx8rvfyw5nnt.msixbundle
 ```
 
 （版本号以查询结果为准。）
@@ -86,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 - **链接过期**：重新去 rg-adguard 查询生成新链接。
 - **提示缺少依赖**：说明 WindowsAppRuntime 没装或架构选错，装对应架构的依赖包后重试。
-- **更新**：手动安装的包不会自动更新，新版本发布后重复方法三即可；若之后商店地区开通，可直接在商店更新。
+- **更新**：先用应用内自带的「检查更新」。2026-12-17 在地区受限环境实测（6.31.0.0）：检查更新可正常返回「已是最新版」，未被地区拦截；但这只验证了检查环节，能否在新版发布时完成下载与安装，还需等下一次更新实测。若应用内更新失败，再重复方法三抓取新版源包覆盖安装；若之后商店地区开通，也可直接在商店更新。
 - **安全**：只从微软 CDN（`dl.delivery.mp.microsoft.com` / `tlu.dl.delivery.mp.microsoft.com`）下载，不要使用网盘、下载站转存的所谓「完整包」，谨防仿冒与篡改。下载后可用页面提供的 SHA-1 校验文件完整性。
 
 ## 免责声明
