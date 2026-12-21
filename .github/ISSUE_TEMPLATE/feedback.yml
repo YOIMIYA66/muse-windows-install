@@ -1,0 +1,54 @@
+name: 地区实测反馈 / Region Test Feedback
+description: 反馈某地区安装或更新 Muse Windows 客户端的实测结果 / Report install or update results in your region
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows 版本 / Windows Version
+      description: 例如 Windows 11 24H2 (26100) x64、Windows 10 22H2 x64、Windows 11 Arm64
+      placeholder: Windows 11 24H2 x64
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: 所在地区 / Country or Region
+      description: 填写当前网络/系统地区，如使用了改区方法可一并注明目标地区（例如：中国大陆 -> 改为美国）
+      placeholder: 中国大陆 / Germany -> switched to US
+    validations:
+      required: true
+
+  - type: dropdown
+    id: method
+    attributes:
+      label: 使用的方法 / Method Used
+      options:
+        - 方法一：改 Windows 系统地区（商店直装 / 应用内更新） / Method 1: Windows system region change
+        - 方法二：微软 CDN 源包手动安装 / Method 2: Manual Microsoft CDN packages
+        - 方法二：install.ps1 一键脚本 / Method 2: install.ps1 script
+        - 备选：winget 命令行 / Alternative: winget CLI
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: 实测结果 / Result
+      options:
+        - 成功（安装与登录正常） / Success
+        - 部分成功（可安装但更新或某功能异常） / Partial success
+        - 失败 / Failed
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_details
+    attributes:
+      label: 报错信息或补充说明 / Error Message or Notes
+      description: 如有报错，请粘贴完整错误码或终端输出（请勿上传 .msix/.msixbundle 安装包）
+      placeholder: 粘贴报错文本、步骤细节或其他地区实测观察...
+    validations:
+      required: false

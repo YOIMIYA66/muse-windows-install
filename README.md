@@ -111,3 +111,7 @@ winget install --id 9PPFK9B2FP5M --source msstore
 ## 免责声明
 
 本教程仅介绍获取微软官方商店包的技术方法，应用本身的服务可用性以 Meta 官方政策为准。请遵守所在地法律法规与服务条款。
+
+## 反馈
+
+欢迎在本仓库的 **Issues** 页面提交你在不同地区与 Windows 版本下的安装或更新实测结果（新建 Issue 时选择「地区实测反馈 / Region Test Feedback」模板即可），方便后续补充和修正教程。

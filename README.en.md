@@ -111,3 +111,7 @@ This occasionally bypasses Store UI region blocks. If it still reports a region 
 ## Disclaimer
 
 This guide only documents how to obtain official Microsoft Store packages. Service availability of Muse itself is subject to Meta's policies. Please comply with applicable local laws and terms of service.
+
+## Feedback
+
+If you tried installing or updating Muse from another country/region or Windows build, feel free to share your result on this repository's **Issues** tab (choose the **Region Test Feedback** template) so this guide stays accurate.
