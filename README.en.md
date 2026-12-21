@@ -18,7 +18,7 @@ Muse for Windows is offered only in selected countries and regions (such as the 
 
 1. Open **Settings → Time & language → Language & region → Country or region** (on Windows 10: **Settings → Time & Language → Region**).
 2. Change **Country or region** to a supported market such as **United States**, **United Kingdom**, **Japan**, or **Hong Kong**.
-3. Fully close and reopen the Microsoft Store, then open the official listing directly (avoids searching and accidentally installing lookalike apps such as "Muse AI"):
+3. Fully close and reopen the Microsoft Store (if it still shows unavailable, press `Win + R` and run `wsreset` to clear the Store cache), then open the official listing directly (avoids searching and accidentally installing lookalike apps such as "Muse AI"):
    - Microsoft Store app direct link: press `Win + R` and run `ms-windows-store://pdp/?productid=9PPFK9B2FP5M`, confirm the publisher is **Meta**, and click **Get**.
    - Web listing: open https://apps.microsoft.com/detail/9PPFK9B2FP5M (downloading from the web page typically gives a small `.exe` stub installer—run it to complete installation).
 
