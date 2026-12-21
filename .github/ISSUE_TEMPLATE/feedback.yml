@@ -26,10 +26,9 @@ body:
     attributes:
       label: 使用的方法 / Method Used
       options:
-        - 方法一：改 Windows 系统地区（商店直装 / 应用内更新） / Method 1: Windows system region change
+        - 方法一：改 Windows 系统地区（商店直装 / 应用内更新 / winget） / Method 1: Windows system region change
+        - 方法二：install.ps1 安装脚本 / Method 2: install.ps1 script
         - 方法二：微软 CDN 源包手动安装 / Method 2: Manual Microsoft CDN packages
-        - 方法二：install.ps1 一键脚本 / Method 2: install.ps1 script
-        - 备选：winget 命令行 / Alternative: winget CLI
     validations:
       required: true
 
@@ -48,7 +47,7 @@ body:
     id: error_details
     attributes:
       label: 报错信息或补充说明 / Error Message or Notes
-      description: 如有报错，请粘贴完整错误码或终端输出（请勿上传 .msix/.msixbundle 安装包）
+      description: 如有报错，请粘贴完整错误码或终端输出（请勿上传 .msix/.msixbundle 安装包，粘贴路径前请抹去 Windows 用户名）
       placeholder: 粘贴报错文本、步骤细节或其他地区实测观察...
     validations:
       required: false
