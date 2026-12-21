@@ -97,6 +97,19 @@ Add-AppxPackage -Path .\Facebook.Muse_<版本>_neutral_~_8xx8rvfyw5nnt.msixbundl
   Get-FileHash .\<文件名> -Algorithm SHA1
   ```
 
+<details>
+<summary>使用本机 AI 助手协助安装（可选，点击展开复制）</summary>
+
+```text
+请先阅读 https://github.com/YOIMIYA66/muse-windows-install 的 README.md，检查我当前电脑的 Windows 版本、CPU 架构和系统地区，然后先询问我选择方法一还是方法二再执行。
+严格遵守以下要求：
+1. 只通过微软商店或微软官方 CDN（dl.delivery.mp.microsoft.com / tlu.dl.delivery.mp.microsoft.com）获取安装包，绝不使用第三方下载站或网盘。
+2. 如果走方法一，只允许修改 Windows 系统地区，不要触碰微软账号地区设置。
+3. 如果走方法二，安装前必须通过数字签名校验，并先装依赖包再装主包；遇到需要我手动打开浏览器或商店完成的步骤直接停下来提示我。
+```
+
+</details>
+
 ## 包信息与核验参考
 
 - 应用名称：Muse from Meta（发布者：Meta）

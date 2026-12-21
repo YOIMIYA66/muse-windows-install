@@ -97,6 +97,19 @@ Verified behavior (Dec 17–20, 2026): the built-in **Check for updates** inside
   Get-FileHash .\<filename> -Algorithm SHA1
   ```
 
+<details>
+<summary>Use a local AI assistant to help install (optional, click to expand and copy)</summary>
+
+```text
+Please read README.en.md from https://github.com/YOIMIYA66/muse-windows-install, check my Windows build, CPU architecture, and current Windows system region, and ask whether I want Method 1 or Method 2 before making any changes.
+Follow these rules strictly:
+1. Obtain packages only from the Microsoft Store or Microsoft's official CDN (dl.delivery.mp.microsoft.com / tlu.dl.delivery.mp.microsoft.com). Never use third-party download sites or cloud re-uploads.
+2. For Method 1, change only the Windows system region—never touch my Microsoft account profile region.
+3. For Method 2, verify Authenticode signatures before installing and install the dependency before the main package. Pause and ask me whenever a step requires browser or Microsoft Store interaction.
+```
+
+</details>
+
 ## Package Reference & Verification
 
 - App Name: Muse from Meta (Publisher: Meta)
