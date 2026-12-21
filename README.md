@@ -1,3 +1,5 @@
+中文 | [English](README.en.md)
+
 # Muse Windows 客户端地区受限安装教程
 
 ## 快速结论
