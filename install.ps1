@@ -11,7 +11,7 @@
 
     Expected files in the same folder as this script:
       Facebook.Muse_<version>_neutral_~_8xx8rvfyw5nnt.msixbundle
-      Microsoft.WindowsAppRuntime.2_<version>_<arch>__8wekyb3d8bbwe.msix
+      Microsoft.WindowsAppRuntime.2_<version>_<arch>__8wekyb3d8bbwe.msix (optional if >= 2.5.1.0 is already installed)
 
 .PARAMETER Folder
     Directory containing the downloaded packages. Defaults to the folder
@@ -96,6 +96,7 @@ if (-not $main) {
     exit 1
 }
 
+$minRuntimeVersion = [version]'2.5.1.0'
 $dep = Get-ChildItem -LiteralPath $Folder -File -Filter "Microsoft.WindowsAppRuntime.2_*_${arch}__8wekyb3d8bbwe.msix" -ErrorAction SilentlyContinue |
     Sort-Object @{ Expression = { Get-PackageVersionFromName $_.Name }; Descending = $true }, @{ Expression = 'LastWriteTime'; Descending = $true } |
     Select-Object -First 1
@@ -104,24 +105,54 @@ if (-not $dep) {
         Sort-Object @{ Expression = { Get-PackageVersionFromName $_.Name }; Descending = $true }, @{ Expression = 'LastWriteTime'; Descending = $true } |
         Select-Object -First 1
 }
+
+$installedDep = $null
 if (-not $dep) {
+    try {
+        $installedDep = Get-AppxPackage -Name 'Microsoft.WindowsAppRuntime.2*' -ErrorAction SilentlyContinue |
+            Where-Object {
+                $pkgArch = if ($_.Architecture) { $_.Architecture.ToString().ToLowerInvariant() } else { '' }
+                $pkgVer = [version]'0.0.0.0'
+                try { $pkgVer = [version]$_.Version } catch {}
+                ($pkgArch -eq $arch) -and ($pkgVer -ge $minRuntimeVersion)
+            } |
+            Sort-Object @{ Expression = { try { [version]$_.Version } catch { [version]'0.0.0.0' } }; Descending = $true } |
+            Select-Object -First 1
+    } catch {
+        $installedDep = $null
+    }
+}
+
+if (-not $dep -and -not $installedDep) {
     Write-Host ""
-    Write-Host "[ERROR] WindowsAppRuntime dependency for $arch (Microsoft.WindowsAppRuntime.2_*_${arch}__8wekyb3d8bbwe.msix) not found in: $Folder" -ForegroundColor Red
+    Write-Host "[ERROR] WindowsAppRuntime 2 dependency for $arch not found locally or installed (>= $minRuntimeVersion)." -ForegroundColor Red
     Write-Host "Next steps:" -ForegroundColor Yellow
-    Write-Host "  1. Open https://store.rg-adguard.net/ and query ProductId 9PPFK9B2FP5M (Ring: Retail)."
-    Write-Host "  2. Download the $arch dependency package (Microsoft.WindowsAppRuntime.2_<version>_${arch}__8wekyb3d8bbwe.msix) into this folder."
-    Write-Host "  3. Re-run this script once both files are in the same folder."
+    if ($arch -eq 'arm64') {
+        Write-Host "  1. Note: store.rg-adguard.net for 9PPFK9B2FP5M may not list an arm64 WindowsAppRuntime .msix."
+        Write-Host "  2. Install the official arm64 Windows App Runtime 2.x from https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads"
+        Write-Host "  3. Re-run this script once Windows App Runtime 2.x is installed."
+    } else {
+        Write-Host "  1. Open https://store.rg-adguard.net/ and query ProductId 9PPFK9B2FP5M (Ring: Retail)."
+        Write-Host "  2. Download the $arch dependency package (Microsoft.WindowsAppRuntime.2_<version>_${arch}__8wekyb3d8bbwe.msix) into this folder,"
+        Write-Host "     or install Windows App Runtime 2.x from https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads"
+        Write-Host "  3. Re-run this script."
+    }
     exit 1
 }
 
 Write-Host "Main package     : $($main.Name)"
-Write-Host "Dependency       : $($dep.Name)"
+if ($dep) {
+    Write-Host "Dependency       : $($dep.Name)"
+} else {
+    Write-Host "Dependency       : Using installed Microsoft.WindowsAppRuntime.2 ($($installedDep.Version), $arch)"
+}
 
 # --- Verify Authenticode signatures and Microsoft signing chain -------------
-$pkgChecks = @(
-    @{ File = $dep;  RequireMicrosoftSubject = $true  },
-    @{ File = $main; RequireMicrosoftSubject = $false }
-)
+$pkgChecks = @()
+if ($dep) {
+    $pkgChecks += @{ File = $dep; RequireMicrosoftSubject = $true }
+}
+$pkgChecks += @{ File = $main; RequireMicrosoftSubject = $false }
 
 foreach ($item in $pkgChecks) {
     $pkg = $item.File
@@ -147,18 +178,20 @@ foreach ($item in $pkgChecks) {
     Write-Host "Signature OK     : $($pkg.Name) ($($cert.Subject))"
 }
 
-# --- Install: dependency first, then main -----------------------------------
+# --- Install: dependency first (when provided), then main -------------------
 Write-Host ""
-Write-Host "Installing WindowsAppRuntime dependency ($arch)..."
-try {
-    Add-AppxPackage -Path $dep.FullName
-} catch {
-    $depErr = $_.Exception.Message
-    if ($depErr -match '0x80073D06|higher version.*already installed') {
-        Write-Host "Dependency       : A newer or equal version of WindowsAppRuntime is already installed, skipping."
-    } else {
-        Write-Warning "Dependency install reported: $depErr"
-        Write-Warning "Continuing - if Muse fails with a missing dependency error, download the latest $arch WindowsAppRuntime .msix and retry."
+if ($dep) {
+    Write-Host "Installing WindowsAppRuntime dependency ($arch)..."
+    try {
+        Add-AppxPackage -Path $dep.FullName
+    } catch {
+        $depErr = $_.Exception.Message
+        if ($depErr -match '0x80073D06|higher version.*already installed') {
+            Write-Host "Dependency       : A newer or equal version of WindowsAppRuntime is already installed, skipping."
+        } else {
+            Write-Warning "Dependency install reported: $depErr"
+            Write-Warning "Continuing - if Muse fails with a missing dependency error, download the latest $arch WindowsAppRuntime .msix and retry."
+        }
     }
 }
 
@@ -180,7 +213,7 @@ try {
         Write-Host "  - Muse is currently running in the background."
         Write-Host "  - Fully close Muse (system tray / Task Manager) and re-run, or re-run with -ForceCloseApp."
     } elseif ($errMsg -match '0x80073CF3|dependency|WindowsAppRuntime|framework') {
-        Write-Host "  - Missing or incompatible dependency: download the $arch Microsoft.WindowsAppRuntime .msix from store.rg-adguard.net and install it first."
+        Write-Host "  - Missing or incompatible dependency: install the $arch Microsoft.WindowsAppRuntime 2.x package (from store.rg-adguard.net for x64, or https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads for x64/arm64) and retry."
     } elseif ($errMsg -match '0x80073CFD|sideload|policy') {
         Write-Host "  - Windows blocked sideloading this package. Check Settings -> System -> For developers (or enterprise policy)."
     } elseif ($errMsg -match '0x8007000B|0x80073CF0|corrupt|package could not be opened') {
