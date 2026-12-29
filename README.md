@@ -14,7 +14,7 @@
 
 ## 方法一：改 Windows 系统地区（推荐）
 
-Muse 仅在部分国家/地区提供（如美国、香港、日本、新加坡、英国等；中国大陆、欧盟及部分其他地区暂未开放）。临时切换 Windows 系统地区后，可直接通过微软商店安装并正常完成后续应用内更新。
+Muse 仅在部分国家/地区提供（如美国、欧盟国家、英国、香港、日本、新加坡等；中国大陆、印度及部分其他地区暂未开放，支持范围随官方推进动态调整）。临时切换 Windows 系统地区后，可直接通过微软商店安装并正常完成后续应用内更新。
 
 1. 打开 **设置 → 时间和语言 → 语言和区域 → 国家或地区**（Windows 10 为 **设置 → 时间和语言 → 区域**）。
 2. 将「国家或地区」改为已支持地区，例如 **美国**、**香港** 或 **日本**。
@@ -44,8 +44,8 @@ winget install --id 9PPFK9B2FP5M --source msstore --accept-source-agreements --a
 
 1. 请求类型选 **ProductId**，输入 `9PPFK9B2FP5M`，Ring 选 **Retail** 后提交。
 2. 只需下载以下两个文件，确认下载地址域名为 `dl.delivery.mp.microsoft.com` 或 `tlu.dl.delivery.mp.microsoft.com`：
-   - **主安装包**：`Facebook.Muse_<版本>_neutral_~_8xx8rvfyw5nnt.msixbundle`（约 212 MB）
-   - **依赖包**：`Microsoft.WindowsAppRuntime.2_<版本>_<架构>__8wekyb3d8bbwe.msix`（约 48 MB；Intel / AMD 处理器选 `x64`，高通骁龙等 Arm 设备选 `arm64`，可在「设置 → 系统 → 系统信息 → 系统类型」确认）
+   - **主安装包**：`Facebook.Muse_<版本>_neutral_~_8xx8rvfyw5nnt.msixbundle`（约 217 MB）
+   - **依赖包**：`Microsoft.WindowsAppRuntime.2_<版本>_<架构>__8wekyb3d8bbwe.msix`（约 48 MB，Intel / AMD 处理器选 `x64`，可在「设置 → 系统 → 系统信息 → 系统类型」确认；若系统已装 `WindowsAppRuntime.2 >= 2.5.1.0` 或仅是覆盖更新可省略。Arm64 设备如列表中未提供 `arm64` 依赖包，可从微软官方 [Windows App SDK 下载页](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) 安装 `arm64` 版 Windows App Runtime 2.x）
    - 其余 `.BlockMap` 文件不需要，忽略即可。
 
 下载提示：
@@ -65,7 +65,7 @@ winget install --id 9PPFK9B2FP5M --source msstore --accept-source-agreements --a
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-脚本会检查系统版本与 CPU 架构、按版本号挑选最新安装包、校验微软数字签名链（签名异常会立即停止），再按「先依赖、后主包」的顺序安装。
+脚本会检查系统版本与 CPU 架构、按版本号挑选最新安装包、校验微软数字签名链（签名异常会立即停止），再按「先依赖、后主包」的顺序安装（若系统已安装满足要求的 `WindowsAppRuntime.2`，无需重复放置依赖包）。
 
 **方式 B：手动双击或 PowerShell 命令**
 
@@ -85,7 +85,7 @@ Add-AppxPackage -Path .\Facebook.Muse_<版本>_neutral_~_8xx8rvfyw5nnt.msixbundl
 实测（2026-12-17 至 2026-12-20）应用内自带的「检查更新」不受地区拦截，可正常提示是否有新版本，但下载与安装走微软商店通道：
 
 - **推荐**：按 [方法一](#方法一改-windows-系统地区推荐) 将 Windows 系统地区临时改为已支持地区，重启微软商店后再点应用内更新，即可直接完成，更新后可改回原地区。
-- **不改区**：重新按 [方法二](#方法二源包直链手动安装不改区方案) 下载新版源包覆盖安装即可（会保留现有登录状态与配置；若 Muse 正在运行，请先完全退出后再安装）。
+- **不改区**：重新按 [方法二](#方法二源包直链手动安装不改区方案) 下载新版主包覆盖安装即可（系统已有 `WindowsAppRuntime.2` 时无需重复下载依赖包，会保留现有登录状态与配置；若 Muse 正在运行，请先完全退出后再安装）。
 
 ## 常见问题
 
@@ -125,4 +125,4 @@ Add-AppxPackage -Path .\Facebook.Muse_<版本>_neutral_~_8xx8rvfyw5nnt.msixbundl
 
 本教程仅介绍获取微软官方商店包的技术方法，应用本身的服务可用性以 Meta 官方政策为准；请遵守所在地法律法规与服务条款。
 
-欢迎在 [Issues](https://github.com/YOIMIYA66/muse-windows-install/issues/new/choose) 使用「地区实测反馈 / Region Test Feedback」模板提交不同地区或 Windows 版本下的安装与更新结果，方便持续修正教程。
+本教程最后核验于 2026-12-29（产品 ID 与安装方法长期通用），后续仅在官方分发方式或依赖发生破坏性变更时按需维护。欢迎在 [Issues](https://github.com/YOIMIYA66/muse-windows-install/issues/new/choose) 使用「地区实测反馈 / Region Test Feedback」模板提交不同地区或 Windows 版本下的实测情况。

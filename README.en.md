@@ -14,7 +14,7 @@ When the Microsoft Store says "This product is not available in your region," yo
 
 ## Method 1: Change Windows System Region (Recommended)
 
-Muse for Windows is offered only in selected countries and regions (such as the United States, United Kingdom, Japan, Hong Kong, and Singapore; it is currently unavailable in the EU/EEA, Switzerland, mainland China, India, and several other markets). Switching your Windows system region lets you install Muse from the Microsoft Store and complete in-app updates normally.
+Muse for Windows is offered in selected countries and regions (such as the United States, EU/EEA countries, Switzerland, United Kingdom, Japan, Hong Kong, and Singapore; it remains unavailable in mainland China, India, and several other markets, and rollout coverage changes over time). Switching your Windows system region lets you install Muse from the Microsoft Store and complete in-app updates normally.
 
 1. Open **Settings → Time & language → Language & region → Country or region** (on Windows 10: **Settings → Time & Language → Region**).
 2. Change **Country or region** to a supported market such as **United States**, **United Kingdom**, **Japan**, or **Hong Kong**.
@@ -44,8 +44,8 @@ Open https://store.rg-adguard.net/ (a lookup tool that returns official Microsof
 
 1. Set the type dropdown to **ProductId**, enter `9PPFK9B2FP5M`, set the ring to **Retail**, and submit.
 2. Download only the two packages below and verify the download host is `dl.delivery.mp.microsoft.com` or `tlu.dl.delivery.mp.microsoft.com`:
-   - **Main package**: `Facebook.Muse_<version>_neutral_~_8xx8rvfyw5nnt.msixbundle` (~212 MB)
-   - **Dependency**: `Microsoft.WindowsAppRuntime.2_<version>_<arch>__8wekyb3d8bbwe.msix` (~48 MB; choose `x64` for Intel/AMD PCs or `arm64` for Arm devices such as Snapdragon PCs—check **Settings → System → About → System type** if unsure)
+   - **Main package**: `Facebook.Muse_<version>_neutral_~_8xx8rvfyw5nnt.msixbundle` (~217 MB)
+   - **Dependency**: `Microsoft.WindowsAppRuntime.2_<version>_<arch>__8wekyb3d8bbwe.msix` (~48 MB; choose `x64` for Intel/AMD PCs—check **Settings → System → About → System type** if unsure; optional if `WindowsAppRuntime.2 >= 2.5.1.0` is already installed or when updating. For Arm64 devices, if `store.rg-adguard.net` does not list an `arm64` runtime package, install the official `arm64` Windows App Runtime 2.x from Microsoft's [Windows App SDK downloads page](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads))
    - Ignore `.BlockMap` files; they are not needed for installation.
 
 Download tips:
@@ -65,7 +65,7 @@ Choose either option below:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The script checks your Windows build and CPU architecture, picks the newest matching packages by version, verifies their Microsoft signing chain (stopping immediately if verification fails), and installs the dependency before the main package.
+The script checks your Windows build and CPU architecture, picks the newest matching packages by version, verifies their Microsoft signing chain (stopping immediately if verification fails), and installs the dependency before the main package (skipping the local dependency file automatically if a compatible `WindowsAppRuntime.2` is already installed).
 
 **Option B: Double-click or run PowerShell manually**
 
@@ -85,7 +85,7 @@ Open Muse from the Start menu and sign in with your Meta account. Once paired as
 Verified behavior (Dec 17–20, 2026): the built-in **Check for updates** inside Muse is not region-blocked and accurately reports newer releases, but downloading and installing the update goes through the Microsoft Store channel:
 
 - **Recommended**: Temporarily switch your Windows system region following [Method 1](#method-1-change-windows-system-region-recommended), restart the Microsoft Store, and run the in-app update. You can switch your region back afterward.
-- **Without changing region**: Repeat [Method 2](#method-2-manual-install-via-official-microsoft-cdn-packages) with the newer package to install over the existing app (your sign-in state and settings are preserved; fully close Muse before updating).
+- **Without changing region**: Repeat [Method 2](#method-2-manual-install-via-official-microsoft-cdn-packages) with the newer main package to install over the existing app (no need to re-download `WindowsAppRuntime.2` if it is already installed; your sign-in state and settings are preserved—fully close Muse before updating).
 
 ## FAQ
 
@@ -125,4 +125,4 @@ Follow these rules strictly:
 
 This guide only documents how to obtain official Microsoft Store packages. Service availability of Muse itself is subject to Meta's policies; please comply with applicable local laws and terms of service.
 
-If you tried installing or updating Muse from another country/region or Windows build, feel free to share your result via [Issues](https://github.com/YOIMIYA66/muse-windows-install/issues/new/choose) using the **Region Test Feedback** template so this guide stays accurate.
+Last verified on 2026-12-29 (the Product ID and both installation methods remain generally applicable); this repository is in maintenance-only mode and will only be updated if official distribution or dependencies change significantly. Feel free to share regional or Windows build test results via [Issues](https://github.com/YOIMIYA66/muse-windows-install/issues/new/choose) using the **Region Test Feedback** template.
